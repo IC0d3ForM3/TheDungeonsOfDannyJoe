@@ -1,0 +1,144 @@
+.potions-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.potions-dropdown {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  min-width: 200px;
+}
+.creator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto 2rem auto;
+  box-shadow: 0 2px 8px rgba(30,60,114,0.06);
+}
+.creator-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #1e3c72;
+  gap: 0.25rem;
+}
+.creator-form input,
+.creator-form textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.creator-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+.form-actions button {
+  background: #1e3c72;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.form-actions button[type="button"] {
+  background: #aaa;
+  color: #fff;
+}
+.form-actions button:disabled {
+  background: #ccc;
+  color: #fff;
+  cursor: not-allowed;
+}
+.creator-title-bar {
+  width: 100vw;
+  margin-left: calc(-1 * (100vw - 100%)/2);
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-bottom: 0;
+}
+
+.creator-title-bar h2 {
+  margin: 0.5rem 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #222;
+  letter-spacing: 1px;
+}
+.creator-container {
+  padding: 2rem;
+  background: #fff;
+  width: 100vw;
+  margin-left: calc(-1 * (100vw - 100%)/2);
+  min-height: 60vh;
+  box-sizing: border-box;
+}
+
+.creator-tabs-bar {
+  width: 100vw;
+  margin-left: calc(-1 * (100vw - 100%)/2);
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.creator-tabs {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0 0;
+}
+.creator-tabs li {
+  cursor: pointer;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #333;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.creator-tabs li.active {
+  background: #fff;
+  color: #1e3c72;
+  border-bottom: 2px solid #1e3c72;
+}
+.create-btn {
+  margin-bottom: 1.5rem;
+  margin-right: auto;
+  display: block;
+  background: #1e3c72;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30,60,114,0.08);
+  transition: background 0.2s, color 0.2s;
+}
+.create-btn:hover {
+  background: #dd2476;
+  color: #fff;
+}

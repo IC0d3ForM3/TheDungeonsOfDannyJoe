@@ -1,0 +1,24 @@
+
+<div class="login-container position-relative">
+	<!-- Toast (top center) -->
+	<div *ngIf="toastMessage" class="toast show position-fixed start-50 translate-middle-x mt-3" [ngClass]="toastType === 'success' ? 'bg-success text-white' : 'bg-danger text-white'" style="z-index: 1055; min-width: 300px; top: 0; left: 50%;">
+		<div class="toast-body text-center">
+			{{ toastMessage }}
+		</div>
+	</div>
+
+	<h2>Login</h2>
+	<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+		<div class="mb-3">
+			<label for="username">Username</label>
+			<input id="username" formControlName="username" type="text" class="form-control" />
+			<div class="text-danger" *ngIf="form.get('username')?.touched && form.get('username')?.invalid">Username is required.</div>
+		</div>
+		<div class="mb-3">
+			<label for="password">Password</label>
+			<input id="password" formControlName="password" type="password" class="form-control" />
+			<div class="text-danger" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">Password is required.</div>
+		</div>
+		<button type="submit" class="btn btn-primary" [disabled]="loading">Login</button>
+	</form>
+</div>

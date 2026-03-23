@@ -1,0 +1,25 @@
+<div class="file-upload-bg" *ngIf="showDialog">
+  <div class="file-upload-dialog">
+    <h2>New File Upload</h2>
+    <form [formGroup]="uploadForm" (ngSubmit)="submit()">
+      <label>
+        Name:
+        <input formControlName="name" type="text" required />
+      </label>
+      <label>
+        Type:
+        <select formControlName="type">
+          <option value="image">Image</option>
+          <option value="sound">Sound</option>
+        </select>
+      </label>
+      <label>
+        File:
+        <input type="file" (change)="onFileChange($event)" required />
+      </label>
+      <button type="submit" [disabled]="uploading">Upload</button>
+      <button type="button" (click)="showDialog = false">Cancel</button>
+    </form>
+  </div>
+</div>
+<button class="file-upload-new-btn" (click)="openDialog()">New File Upload</button>

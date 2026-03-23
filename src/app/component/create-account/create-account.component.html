@@ -1,0 +1,47 @@
+<div class="create-account-container position-relative">
+	<h2>Create Account</h2>
+	<!-- Toast -->
+	<div *ngIf="toastMessage" class="toast show position-absolute top-0 end-0 m-3" [ngClass]="toastType === 'success' ? 'bg-success text-white' : 'bg-danger text-white'" style="z-index: 1055; min-width: 250px;">
+		<div class="toast-body">
+			{{ toastMessage }}
+		</div>
+	</div>
+
+	<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+		<div>
+			<label>First Name</label><br />
+			<input formControlName="firstName" type="text" />
+			<div class="error" *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid">First name is required.</div>
+		</div>
+		<div>
+			<label>Last Name</label><br />
+			<input formControlName="lastName" type="text" />
+			<div class="error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.invalid">Last name is required.</div>
+		</div>
+		<div>
+			<label>Username</label><br />
+			<input formControlName="username" type="text" />
+			<div class="error" *ngIf="form.get('username')?.touched && form.get('username')?.invalid">Username is required.</div>
+		</div>
+		<div>
+			<label>Email</label><br />
+			<input formControlName="email" type="email" />
+			<div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Valid email is required.</div>
+		</div>
+		<div>
+			<label>Password</label><br />
+			<input formControlName="password" type="password" />
+			<div class="error" *ngIf="form.get('password')?.touched && form.get('password')?.hasError('required')">Password is required.</div>
+			<div class="error" *ngIf="form.get('password')?.touched && form.get('password')?.hasError('minlength')">Password must be at least 8 characters.</div>
+			<div class="error" *ngIf="form.get('password')?.touched && form.get('password')?.hasError('weakPassword')">Password must include uppercase, lowercase, number, and special character.</div>
+		</div>
+		<div>
+			<label>Confirm Password</label><br />
+			<input formControlName="confirmPassword" type="password" />
+			<div class="error" *ngIf="form.get('confirmPassword')?.touched && form.hasError('passwordsMismatch')">Passwords do not match.</div>
+		</div>
+		<button type="submit" [disabled]="loading">Create Account</button>
+		<div class="error" *ngIf="error">{{ error }}</div>
+		<div class="success" *ngIf="success">{{ success }}</div>
+	</form>
+</div>

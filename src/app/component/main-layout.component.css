@@ -1,0 +1,121 @@
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ff512f 0%, #dd2476 50%, #1e3c72 100%);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+
+header {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem 1rem;
+  transition: padding 0.2s;
+}
+
+.small-header {
+  padding: 0.2rem 0.5rem 0.2rem 0.5rem !important;
+  min-height: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -2px;
+  text-shadow: 2px 2px 8px #1e3c72;
+}
+
+.main-text {
+  font-size: 1.5rem;
+  color: #ffe082;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+
+.menu-bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: rgba(30, 60, 114, 0.9);
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.menu-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.menu-list li a:hover,
+.menu-list li a.active {
+  background: #ffe082;
+  color: #1e3c72;
+}
+
+/* Hamburger styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  margin-right: 1rem;
+}
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 2px;
+  display: block;
+  transition: 0.3s;
+}
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .menu-list {
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(30, 60, 114, 0.98);
+    display: none;
+    z-index: 10;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .menu-toggle:checked ~ .menu-list {
+    display: flex;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 2rem 2rem 2rem;
+}

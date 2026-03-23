@@ -1,0 +1,75 @@
+<div class="row">
+	<div class="col-md-4">
+		<button class="btn btn-primary mb-3 w-100" (click)="showNewForm()">New</button>
+		<ul class="list-group">
+			<li *ngFor="let potion of potions" class="list-group-item list-group-item-action" (click)="selectPotion(potion)">
+				<strong>{{ potion.name }}</strong><br>
+				<small>{{ potion.type }} | {{ potion.effectTo }}</small>
+			</li>
+		</ul>
+	</div>
+	<div class="col-md-8">
+		<form *ngIf="showForm" [formGroup]="potionForm"  class="creator-form w-100">
+			<div class="mb-3">
+				<label for="potionName" class="form-label">Name</label>
+				<input id="potionName" type="text" class="form-control" formControlName="name" required [class.is-invalid]="potionForm.get('name')?.invalid && potionForm.get('name')?.touched">
+				<div class="invalid-feedback" *ngIf="potionForm.get('name')?.invalid && potionForm.get('name')?.touched">Name is required.</div>
+			</div>
+			<div class="mb-3">
+				<label for="potionDescription" class="form-label">Description</label>
+				<textarea id="potionDescription" class="form-control" formControlName="description" required [class.is-invalid]="potionForm.get('description')?.invalid && potionForm.get('description')?.touched"></textarea>
+				<div class="invalid-feedback" *ngIf="potionForm.get('description')?.invalid && potionForm.get('description')?.touched">Description is required.</div>
+			</div>
+			<div class="mb-3">
+				<label for="potionType" class="form-label">Type</label>
+				<select id="potionType" class="form-select" formControlName="type" required [class.is-invalid]="potionForm.get('type')?.invalid && potionForm.get('type')?.touched">
+					<option value="">Select type</option>
+					<option *ngFor="let t of types" [value]="t.value">{{ t.label }}</option>
+				</select>
+				<div class="invalid-feedback" *ngIf="potionForm.get('type')?.invalid && potionForm.get('type')?.touched">Type is required.</div>
+			</div>
+			<div class="mb-3">
+				<label for="potionRange" class="form-label">Range</label>
+				<input id="potionRange" type="number" class="form-control" formControlName="range" min="0" max="5" required [class.is-invalid]="potionForm.get('range')?.invalid && potionForm.get('range')?.touched">
+				<div class="invalid-feedback" *ngIf="potionForm.get('range')?.invalid && potionForm.get('range')?.touched">Range is required (0-5).</div>
+			</div>
+			<div class="mb-3 row align-items-end">
+				<div class="col-md-4">
+					<label for="potionEffectTo" class="form-label">Effect To</label>
+					<select id="potionEffectTo" class="form-select" formControlName="effectTo" required [class.is-invalid]="potionForm.get('effectTo')?.invalid && potionForm.get('effectTo')?.touched">
+						<option value="">Select effect</option>
+						<option *ngFor="let e of effectToOptions" [value]="e.value">{{ e.label }}</option>
+					</select>
+					<div class="invalid-feedback" *ngIf="potionForm.get('effectTo')?.invalid && potionForm.get('effectTo')?.touched">Effect To is required.</div>
+				</div>
+				<div class="col-md-4">
+					<label for="potionEffectTime" class="form-label">Effect Time</label>
+					<input id="potionEffectTime" type="number" class="form-control" formControlName="effectTime" min="0" required [class.is-invalid]="potionForm.get('effectTime')?.invalid && potionForm.get('effectTime')?.touched">
+					<div class="invalid-feedback" *ngIf="potionForm.get('effectTime')?.invalid && potionForm.get('effectTime')?.touched">Effect Time is required.</div>
+				</div>
+				<div class="col-md-4">
+					<label for="potionEffectNumber" class="form-label">Effect Number</label>
+					<input id="potionEffectNumber" type="number" class="form-control" formControlName="effectNumber" min="0" required [class.is-invalid]="potionForm.get('effectNumber')?.invalid && potionForm.get('effectNumber')?.touched">
+					<div class="invalid-feedback" *ngIf="potionForm.get('effectNumber')?.invalid && potionForm.get('effectNumber')?.touched">Effect Number is required.</div>
+				</div>
+			</div>
+			<div class="mb-3">
+				<label for="potionValue" class="form-label">Value</label>
+				<input id="potionValue" type="number" class="form-control" formControlName="value" min="0" required [class.is-invalid]="potionForm.get('value')?.invalid && potionForm.get('value')?.touched">
+				<div class="invalid-feedback" *ngIf="potionForm.get('value')?.invalid && potionForm.get('value')?.touched">Value is required.</div>
+			</div>
+			<div class="mb-3">
+				<label for="potionImage" class="form-label">Image (optional)</label>
+				<input id="potionImage" type="file" class="form-control" (change)="onFileChange($event, 'image')" accept="image/*">
+			</div>
+			<div class="mb-3">
+				<label for="potionSound" class="form-label">Sound (optional)</label>
+				<input id="potionSound" type="file" class="form-control" (change)="onFileChange($event, 'sound')" accept="audio/*">
+			</div>
+			<div class="d-flex gap-2">
+				<button type="button" class="btn btn-success" [disabled]="!potionForm.valid" (click)="submit()">Save</button>
+				<button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+			</div>
+		</form>
+	</div>
+</div>

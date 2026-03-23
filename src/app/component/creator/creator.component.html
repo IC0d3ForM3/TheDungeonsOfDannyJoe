@@ -1,0 +1,26 @@
+<div class="creator-title-bar">
+  <h2>Creator</h2>
+</div>
+<div class="creator-tabs-bar">
+  <ul class="creator-tabs">
+    <li [class.active]="activeTab === 'dungeons'" (click)="activeTab = 'dungeons'">Dungeons</li>
+    <li [class.active]="activeTab === 'file-upload'" (click)="activeTab = 'file-upload'">File Upload</li>
+    <li [class.active]="activeTab === 'monsters'" (click)="activeTab = 'monsters'">Monsters</li>
+    <li [class.active]="activeTab === 'items'" (click)="activeTab = 'items'">Items</li>
+    <li [class.active]="activeTab === 'spells'" (click)="activeTab = 'spells'">Spells</li>
+    <li [class.active]="activeTab === 'curses'" (click)="activeTab = 'curses'">Curses</li>
+    <li [class.active]="activeTab === 'potions'" (click)="activeTab = 'potions'">Potions</li>
+    <li [class.active]="activeTab === 'npc'" (click)="activeTab = 'npc'">NPC</li>
+  </ul>
+</div>
+<div class="creator-container">
+
+  <tdodj-create-dungeon *ngIf="activeTab === 'dungeons'"></tdodj-create-dungeon>
+  <app-file-upload *ngIf="activeTab === 'file-upload'"></app-file-upload>
+  <tdodj-create-monster *ngIf="activeTab === 'monsters'"></tdodj-create-monster>
+  <tdodj-create-item *ngIf="activeTab === 'items'"></tdodj-create-item>
+  <tdodj-create-spell *ngIf="activeTab === 'spells'"></tdodj-create-spell>
+  <tdodj-create-curse *ngIf="activeTab === 'curses'"></tdodj-create-curse>
+  <tdodj-create-potions *ngIf="activeTab === 'potions'"></tdodj-create-potions>
+  <tdodj-create-npc *ngIf="activeTab === 'npc'"></tdodj-create-npc>
+</div>
